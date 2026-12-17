@@ -1,0 +1,54 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/icon128.png",
+         "16": "icons/icon16.png",
+         "48": "icons/icon48.png"
+      },
+      "default_popup": "popup.html"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "commands": {
+      "open-gemini": {
+         "description": "Open Gemini in a new tab",
+         "suggested_key": {
+            "default": "Alt+Shift+G"
+         }
+      }
+   },
+   "content_scripts": [ {
+      "js": [ "spoof_injector.js" ],
+      "matches": [ "*://gemini.google.com/*" ],
+      "run_at": "document_start",
+      "world": "MAIN"
+   }, {
+      "css": [ "content.css" ],
+      "js": [ "lib/lottie_light_svg.min.js", "sg-json-export.js", "sg-chain-conditions.js", "sg-chain-dry-run.js", "sg-feature-registry.js", "sg-queue-state-machine.js", "sg-disposer.js", "sg-i18n.js",
+            "sg-selectors.js", "sg-migration.js", "content.js" ],
+      "matches": [ "*://gemini.google.com/*" ],
+      "run_at": "document_end"
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_extDescription__",
+   "host_permissions": [ "*://gemini.google.com/*" ],
+   "icons": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+   },
+   "manifest_version": 3,
+   "name": "GemKit for Gemini™ | Folders, Export, Prompt Library",
+   "oauth2": {
+      "client_id": "660667966525-6840t2k5u65l4o5ketqjrdtqa9m95336.apps.googleusercontent.com",
+      "scopes": [ "https://www.googleapis.com/auth/drive.appdata" ]
+   },
+   "optional_permissions": [ "identity" ],
+   "permissions": [ "tabs", "storage", "scripting", "unlimitedStorage", "alarms" ],
+   "version": "1.7.16",
+   "web_accessible_resources": [ {
+      "matches": [ "*://gemini.google.com/*" ],
+      "resources": [ "content.css", "popup.css", "icons/icon48.png", "icons/icon128.png", "icons/gemkit.svg", "guide.html", "guide.js", "welcome.html", "welcome.js", "lib/docx.umd.min.js", "lib/jspdf.umd.min.js", "lib/jspdf-autotable.min.js", "lib/pdf-fonts.js", "lib/lottie_light_svg.min.js", "lib/thinking-dots.json" ]
+   } ]
+}

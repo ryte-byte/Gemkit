@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemKit Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <header class="dashboard-header">
+        <h1>GemKit</h1>
+        <span id="dashboard-version"></span>
+    </header>
+
+    <nav class="dashboard-tabs" aria-label="Dashboard sections">
+        <button type="button" class="dashboard-tab active" data-tab="features" aria-selected="true">Features</button>
+        <button type="button" class="dashboard-tab" data-tab="presets" aria-selected="false">Presets</button>
+        <button type="button" class="dashboard-tab" data-tab="shortcuts" aria-selected="false">Shortcuts</button>
+        <button type="button" class="dashboard-tab" data-tab="data" aria-selected="false">Data</button>
+        <button type="button" class="dashboard-tab" data-tab="diagnostics" aria-selected="false">Diagnostics</button>
+        <button type="button" class="dashboard-tab" data-tab="about" aria-selected="false">About</button>
+    </nav>
+
+    <main>
+        <section id="features-panel" class="dashboard-panel active" data-panel="features">
+            <h2>Features</h2>
+            <p class="hint">Toggle features. Changes apply to open Gemini tabs when supported.</p>
+            <div id="feature-list" class="feature-grid"></div>
+            <iframe id="full-popup-frame" class="full-popup-frame" src="popup.html" title="Full feature settings"></iframe>
+        </section>
+
+        <section id="presets-panel" class="dashboard-panel" data-panel="presets">
+            <h2>Presets</h2>
+            <div id="preset-list" class="preset-grid"></div>
+            <div id="preset-diff" class="message-box" aria-live="polite"></div>
+        </section>
+
+        <section id="shortcuts-panel" class="dashboard-panel" data-panel="shortcuts">
+            <h2>Shortcuts</h2>
+            <p class="hint">Configure bindings in the current shortcuts editor. Conflict checks remain in the popup.</p>
+            <button type="button" id="open-shortcuts-btn" class="primary-btn">Open Shortcuts</button>
+            <iframe id="shortcuts-frame" class="full-popup-frame" src="popup.html" title="Shortcuts"></iframe>
+        </section>
+
+        <section id="data-panel" class="dashboard-panel" data-panel="data">
+            <h2>Data</h2>
+            <p class="hint">Export or restore local extension data. Secrets, tokens, ephemeral state, and unsafe keys are excluded.</p>
+            <div class="button-row">
+                <button type="button" id="export-data-btn" class="primary-btn">Export JSON backup</button>
+                <button type="button" id="import-merge-btn" class="secondary-btn">Import + merge</button>
+                <button type="button" id="import-replace-btn" class="danger-btn">Import + replace</button>
+                <button type="button" id="erase-data-btn" class="danger-btn">Erase all GemKit data</button>
+                <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+            </div>
+            <div id="data-message" class="message-box" aria-live="polite"></div>
+        </section>
+
+        <section id="diagnostics-panel" class="dashboard-panel" data-panel="diagnostics">
+            <h2>Diagnostics</h2>
+            <div id="diagnostic-output" class="diagnostic-output"></div>
+            <div class="button-row">
+                <button type="button" id="refresh-diagnostics-btn" class="secondary-btn">Refresh</button>
+                <button type="button" id="copy-diagnostics-btn" class="secondary-btn">Copy diagnostics</button>
+                <button type="button" id="self-test-btn" class="primary-btn">Run self-test</button>
+            </div>
+        </section>
+
+        <section id="about-panel" class="dashboard-panel" data-panel="about">
+            <h2>About</h2>
+            <p id="about-version"></p>
+            <p>Local-first extension for Gemini. No diagnostics or backups include conversation content or secrets.</p>
+            <p><a href="guide.html" target="_blank" rel="noopener">Guide</a></p>
+            <p><a href="LICENSE.txt" target="_blank" rel="noopener">License</a></p>
+        </section>
+    </main>
+
+    <script src="sg-migration.js"></script>
+    <script src="sg-data.js"></script>
+    <script src="sg-feature-registry.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

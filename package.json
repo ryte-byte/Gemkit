@@ -1,0 +1,28 @@
+{
+  "name": "gemkit",
+  "version": "1.7.16",
+  "description": "GemKit for Gemini: folders, prompt library, message queue, usage counter and export (PDF/DOCX/Markdown/JSON) for Google Gemini.",
+  "author": "qaziabdullah (RyteByte) <https://rytebyte.dev>",
+  "homepage": "https://rytebyte.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ryte-byte/Gemkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ryte-byte/Gemkit/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "lint": "node scripts/lint.js",
+    "package": "node scripts/build.js && node scripts/package.js",
+    "publish:folder": "node scripts/build.js && node scripts/publish.js",
+    "check:size": "node scripts/package.js --check-size",
+    "check": "npm run typecheck && npm run lint && npm test && npm run package",
+    "typecheck": "node --check background.js && node --check content.js && node --check popup.js && node --check spoof_injector.js && node --check guide.js && node --check welcome.js && node --check drive-auth.js && node --check sg-json-export.js && node --check sg-chain-conditions.js && node --check sg-chain-dry-run.js && node --check sg-feature-registry.js && node --check sg-data.js && node --check sg-migration.js && node --check dashboard.js && node --check sg-disposer.js && node --check sg-i18n.js && node --check sg-queue-state-machine.js && node --check sg-selectors.js && node --check sg-message-guard.js && node --check scripts/package.js && node --check scripts/build.js && node --check scripts/lint.js && node --check scripts/publish.js"
+  }
+}
